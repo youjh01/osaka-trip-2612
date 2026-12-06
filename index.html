@@ -38,7 +38,9 @@ nav button span{font-size:20px}nav button.on{color:var(--accent);font-weight:700
 .tl .t{font-weight:700;font-size:13px;color:var(--sub)}.tl .w{font-weight:600}
 .note{font-size:13px;color:var(--sub);margin-top:2px}
 .badge{display:inline-block;font-size:11px;padding:1px 7px;border-radius:6px;background:#fde7df;color:#9a3412;margin-left:4px}
-.badge.ok{background:#dcf3ef;color:#0f766e}.badge.gray{background:#eee;color:#555}
+.badge.ok{background:#dcf3ef;color:#0f766e}.badge.gray{background:#eee;color:#555}.badge.wait{background:#e0ecff;color:#1d4ed8}
+.bk{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:middle}
+.bk.done{background:#dcf3ef;color:#0f766e}.bk.todo{background:#fde7df;color:#b42318}.bk.wait{background:#e0ecff;color:#1d4ed8}.bk.none{background:#eee;color:#555}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:14px}.kv b{color:var(--sub);font-weight:500}
 #map{height:calc(100vh - 210px);min-height:360px;border-radius:14px;border:1px solid var(--line)}
 .mapbar{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
@@ -76,8 +78,8 @@ input.pin{font-size:24px;letter-spacing:8px;text-align:center;width:180px;paddin
   <button data-v="docs"><span>🎫</span>예약</button>
   <button data-v="prep"><span>✅</span>준비</button>
 </nav>
-<script src="data.js?v=3"></script>
-<script src="secret.js?v=3"></script>
+<script src="data.js?v=4"></script>
+<script src="secret.js?v=4"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
 const T = window.TRIP, P = T.places;
@@ -152,8 +154,8 @@ function legHtml(k){
 function renderPlan(){
   const d = T.days[planDay];
   $('#v-plan').innerHTML = `<div class="tabs">${T.days.map((x,i)=>`<button class="${i===planDay?'on':''}" onclick="planDay=${i};renderPlan()">${x.label.split(' · ')[1]}</button>`).join('')}</div>
-  <div class="card"><h2 style="color:${d.color}">${esc(d.label)} · ${esc(d.title)}</h2><div class="tl">${d.items.map(it=>{ const pl=P[it.where]||{}; return `<div class="it"><div class="dot" style="background:${d.color}"></div>
-    <div class="t">${esc(it.t)}</div><div class="w">${pl.icon||''} ${esc(it.what)}</div>${it.note?`<div class="note">${esc(it.note)}</div>`:''}
+  <div class="card"><h2 style="color:${d.color}">${esc(d.label)} · ${esc(d.title)}</h2><div class="small muted" style="margin:-4px 0 10px"><span class="bk done">✅ 예약 완료</span><span class="bk todo">⚠️ 미예매</span><span class="bk wait">⏳ 대기</span><span class="bk none">➖ 예약 불필요</span></div><div class="tl">${d.items.map(it=>{ const pl=P[it.where]||{}; return `<div class="it"><div class="dot" style="background:${d.color}"></div>
+    <div class="t">${esc(it.t)}</div><div class="w">${pl.icon||''} ${esc(it.what)}${it.book?`<span class="bk ${it.book[0]}">${({done:'✅ ',todo:'⚠️ ',wait:'⏳ ',none:'➖ '})[it.book[0]]||''}${esc(it.book[1])}</span>`:''}</div>${it.note?`<div class="note">${esc(it.note)}</div>`:''}
     <div class="row">${pl.lat?`<button class="btn" onclick="focusPlace('${it.where}')">🗺️ 지도</button><a class="btn" href="${gDir(pl.lat,pl.lng)}" target="_blank">🚇 길찾기</a>`:''}${it.food?`<button class="btn" onclick="openFood('${it.food}')">🍜 주변 맛집</button>`:''}${pl.tips?`<button class="btn" onclick="placeInfo('${it.where}')">ℹ️ 정보</button>`:''}</div>
     ${it.leg?legHtml(it.leg):''}</div>`; }).join('')}</div></div>`;
 }

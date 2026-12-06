@@ -37,11 +37,11 @@ window.TRIP = {
     { date: "2026-12-29", label: "1일차 · 12/29(화)", title: "출국 · 난바 · 가이유칸", color: "#e4572e",
       items: [
         { t: "08:25", what: "대구공항 도착", where: "tae", note: "카운터 09:35 마감. 우진이는 온라인 체크인해도 카운터에서 '교환증' 처리 필요. 현금 인출은 출국심사 전에" },
-        { t: "10:25", what: "TW315 출발 → 11:55 간사이공항 T1", where: "kix", note: "좌석은 '예약' 탭. 기내 보조배터리 사용 금지" },
+        { t: "10:25", what: "TW315 출발 → 11:55 간사이공항 T1", where: "kix", book: ["done","항공 예약 완료"], note: "좌석은 '예약' 탭. 기내 보조배터리 사용 금지" },
         { t: "12:20", what: "입국 (Visit Japan Web QR 3장) · 엔화 인출 · ICOCA 구매", where: "kix", note: "ICOCA는 현금만(2,000엔). 어른 2장만, 우진이는 무료(어른 1명당 미취학 2명까지)" },
         { t: "13:00", what: "공항 → 난바", where: "nankai", leg: "kix_namba" },
-        { t: "14:00", what: "호텔에 짐 맡기기 · 도톤보리 점심", where: "hotel", note: "추천: 이마이 우동, 와나카 타코야키, 미즈노 오코노미야키", food: "namba" },
-        { t: "15:00", what: "가이유칸", where: "kaiyukan", leg: "namba_kaiyukan", note: "17시 이후 '밤의 가이유칸' 조명까지 보면 좋음" },
+        { t: "14:00", what: "호텔에 짐 맡기기 · 도톤보리 점심", where: "hotel", book: ["done","숙소 예약 완료"], note: "추천: 이마이 우동, 와나카 타코야키, 미즈노 오코노미야키", food: "namba" },
+        { t: "15:00", what: "가이유칸", where: "kaiyukan", book: ["todo","미예매 · 현장 구매 가능"], leg: "namba_kaiyukan", note: "17시 이후 '밤의 가이유칸' 조명까지 보면 좋음" },
         { t: "18:00", what: "덴포잔 마켓플레이스 저녁(선택) → 난바 복귀", where: "tempozan", leg: "kaiyukan_namba", food: "tempozan" },
         { t: "19:00", what: "호텔 체크인 · 휴식", where: "hotel" }
       ] },
@@ -49,18 +49,18 @@ window.TRIP = {
       items: [
         { t: "08:00", what: "호텔 조식", where: "hotel" },
         { t: "09:30", what: "난바 → 우메다", where: "nintendo", leg: "namba_umeda" },
-        { t: "10:00", what: "닌텐도 오사카 + 포켓몬센터 오사카", where: "nintendo", note: "LUCUA SOUTH 13F. 층 전체 1시간+", food: "umeda" },
+        { t: "10:00", what: "닌텐도 오사카 + 포켓몬센터 오사카", where: "nintendo", book: ["none","예약 불필요(혼잡 시 정리권)"], note: "LUCUA SOUTH 13F. 층 전체 1시간+", food: "umeda" },
         { t: "12:00", what: "JR 오사카 → 벤텐초", where: "soraniwa", leg: "umeda_bentencho" },
-        { t: "12:30", what: "소라니와 온천 · 2층 식당가 점심", where: "soraniwa", food: "bentencho" },
+        { t: "12:30", what: "소라니와 온천 · 2층 식당가 점심", where: "soraniwa", book: ["none","예약 불필요 · 현장 결제"], food: "bentencho" },
         { t: "17:30", what: "벤텐초 → 난바", where: "hotel", leg: "bentencho_namba" },
         { t: "18:30", what: "난바 저녁 · 기념품 쇼핑", where: "glico", note: "1/1은 백화점 휴무 → 기념품은 오늘까지", food: "namba" },
-        { t: "★", what: "(대기) 커비 카페 오사카 – 자리 나면 오후 일정과 교체", where: "kirby" }
+        { t: "★", what: "(대기) 커비 카페 오사카 – 자리 나면 오후 일정과 교체", where: "kirby", book: ["wait","취소표 대기 중"] }
       ] },
     { date: "2026-12-31", label: "3일차 · 12/31(목)", title: "유니버설 스튜디오 재팬", color: "#7b2cbf",
       items: [
         { t: "07:00", what: "조식(이른 시간) · 출발 준비", where: "hotel", note: "USJ 앱에 입장권 3장 등록됐는지 확인" },
         { t: "07:40", what: "난바 → 유니버설시티", where: "ucity", leg: "namba_ucity" },
-        { t: "08:30", what: "USJ 입장 대기 (개장 예상 08:30~09:00)", where: "usj" },
+        { t: "08:30", what: "USJ 입장 대기 (개장 예상 08:30~09:00)", where: "usj", book: ["done","입장권·익스프레스 구매 완료"] },
         { t: "11:30", what: "슈퍼 닌텐도 월드 입장 + 요시 어드벤처(11:30~12:00)", where: "usj", note: "익스프레스 지정 시간. 키노피오 카페는 입장 후 가게 앞 QR로 당일 신청" },
         { t: "13:00", what: "미니언 하챠메챠 미션 (13:00~13:30)", where: "usj", note: "이후 미니언 라이드, 죠스(16:30 전) 또는 코난 4-D" },
         { t: "17:00", what: "파크 종료 → 시티워크 저녁", where: "ucity", food: "usj", note: "타코야키 뮤지엄(시티워크 4F)" },
@@ -72,13 +72,13 @@ window.TRIP = {
         { t: "08:00", what: "조식 · 짐 정리", where: "hotel" },
         { t: "09:30", what: "체크아웃 · 프런트에 짐 맡기기", where: "hotel", note: "짐은 오늘 꼭 찾기" },
         { t: "09:45", what: "난바 → 덴노지", where: "zoo", leg: "namba_tennoji" },
-        { t: "10:00", what: "덴노지 동물원 (1/1 임시 개원 예정)", where: "zoo", note: "전날 공식 사이트에서 개원 확인" },
+        { t: "10:00", what: "덴노지 동물원 (1/1 임시 개원 예정)", where: "zoo", book: ["todo","미예매 · 웹티켓 권장"], note: "전날 공식 사이트에서 개원 확인" },
         { t: "12:30", what: "점심 (신세카이/아베노)", where: "zoo", food: "tennoji", note: "1/1 휴무 가게 많음 → 체인점 대비" },
-        { t: "13:30", what: "하루카스 300 전망대 (1/1 낮 영업 확인)", where: "harukas" },
+        { t: "13:30", what: "하루카스 300 전망대 (1/1 낮 영업 확인)", where: "harukas", book: ["todo","미예매 · 전날까지 웹 10% 할인"] },
         { t: "15:00", what: "덴노지 → 난바, 호텔에서 짐 찾기", where: "hotel", leg: "tennoji_namba" },
         { t: "16:00", what: "난바 → 간사이공항", where: "kix", leg: "namba_kix", note: "1/1은 백화점 휴무, 쇼핑은 공항에서" },
         { t: "17:00", what: "공항 도착 · 면세 환급 키오스크 → 체크인", where: "kix", note: "체크인 마감 18:30. 면세품은 부치지 말고 휴대", food: "kix" },
-        { t: "19:20", what: "TW314 출발 → 20:55 대구 도착", where: "kix", note: "좌석은 '예약' 탭" }
+        { t: "19:20", what: "TW314 출발 → 20:55 대구 도착", where: "kix", book: ["done","항공 예약 완료"], note: "좌석은 '예약' 탭" }
       ] }
   ],
 
