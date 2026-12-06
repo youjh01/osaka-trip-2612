@@ -37,11 +37,11 @@ window.TRIP = {
     { date: "2026-12-29", label: "1일차 · 12/29(화)", title: "출국 · 난바 · 가이유칸", color: "#e4572e",
       items: [
         { t: "08:25", what: "대구공항 도착", where: "tae", note: "카운터 09:35 마감. 우진이는 온라인 체크인해도 카운터에서 '교환증' 처리 필요. 현금 인출은 출국심사 전에" },
-        { t: "10:25", what: "TW315 출발 → 11:55 간사이공항 T1", where: "kix", book: ["done","항공 예약 완료"], note: "좌석은 '예약' 탭. 기내 보조배터리 사용 금지" },
+        { t: "10:25", what: "TW315 출발 → 11:55 간사이공항 T1", where: "kix", book: ["done","항공 예약 완료","flight"], note: "좌석은 '예약' 탭. 기내 보조배터리 사용 금지" },
         { t: "12:20", what: "입국 (Visit Japan Web QR 3장) · 엔화 인출 · ICOCA 구매", where: "kix", note: "ICOCA는 현금만(2,000엔). 어른 2장만, 우진이는 무료(어른 1명당 미취학 2명까지)" },
         { t: "13:00", what: "공항 → 난바", where: "nankai", leg: "kix_namba" },
-        { t: "14:00", what: "호텔에 짐 맡기기 · 도톤보리 점심", where: "hotel", book: ["done","숙소 예약 완료"], note: "추천: 이마이 우동, 와나카 타코야키, 미즈노 오코노미야키", food: "namba" },
-        { t: "15:00", what: "가이유칸", where: "kaiyukan", book: ["todo","미예매 · 현장 구매 가능"], leg: "namba_kaiyukan", note: "17시 이후 '밤의 가이유칸' 조명까지 보면 좋음" },
+        { t: "14:00", what: "호텔에 짐 맡기기 · 도톤보리 점심", where: "hotel", book: ["done","숙소 예약 완료","hotel"], note: "추천: 이마이 우동, 와나카 타코야키, 미즈노 오코노미야키", food: "namba" },
+        { t: "15:00", what: "가이유칸", where: "kaiyukan", book: ["todo","미예매 · 현장 구매 가능","kaiyukan"], leg: "namba_kaiyukan", note: "17시 이후 '밤의 가이유칸' 조명까지 보면 좋음" },
         { t: "18:00", what: "덴포잔 마켓플레이스 저녁(선택) → 난바 복귀", where: "tempozan", leg: "kaiyukan_namba", food: "tempozan" },
         { t: "19:00", what: "호텔 체크인 · 휴식", where: "hotel" }
       ] },
@@ -51,16 +51,16 @@ window.TRIP = {
         { t: "09:30", what: "난바 → 우메다", where: "nintendo", leg: "namba_umeda" },
         { t: "10:00", what: "닌텐도 오사카 + 포켓몬센터 오사카", where: "nintendo", book: ["none","예약 불필요(혼잡 시 정리권)"], note: "LUCUA SOUTH 13F. 층 전체 1시간+", food: "umeda" },
         { t: "12:00", what: "JR 오사카 → 벤텐초", where: "soraniwa", leg: "umeda_bentencho" },
-        { t: "12:30", what: "소라니와 온천 · 2층 식당가 점심", where: "soraniwa", book: ["none","예약 불필요 · 현장 결제"], food: "bentencho" },
+        { t: "12:30", what: "소라니와 온천 · 2층 식당가 점심", where: "soraniwa", book: ["none","예약 불필요 · 현장 결제","soraniwa"], food: "bentencho" },
         { t: "17:30", what: "벤텐초 → 난바", where: "hotel", leg: "bentencho_namba" },
         { t: "18:30", what: "난바 저녁 · 기념품 쇼핑", where: "glico", note: "1/1은 백화점 휴무 → 기념품은 오늘까지", food: "namba" },
-        { t: "★", what: "(대기) 커비 카페 오사카 – 자리 나면 오후 일정과 교체", where: "kirby", book: ["wait","취소표 대기 중"] }
+        { t: "★", what: "(대기) 커비 카페 오사카 – 자리 나면 오후 일정과 교체", where: "kirby", book: ["wait","취소표 대기 중","kirby"] }
       ] },
     { date: "2026-12-31", label: "3일차 · 12/31(목)", title: "유니버설 스튜디오 재팬", color: "#7b2cbf",
       items: [
         { t: "07:00", what: "조식(이른 시간) · 출발 준비", where: "hotel", note: "USJ 앱에 입장권 3장 등록됐는지 확인" },
         { t: "07:40", what: "난바 → 유니버설시티", where: "ucity", leg: "namba_ucity" },
-        { t: "08:30", what: "USJ 입장 대기 (개장 예상 08:30~09:00)", where: "usj", book: ["done","입장권·익스프레스 구매 완료"] },
+        { t: "08:30", what: "USJ 입장 대기 (개장 예상 08:30~09:00)", where: "usj", book: ["done","입장권·익스프레스 구매 완료","usj"] },
         { t: "11:30", what: "슈퍼 닌텐도 월드 입장 + 요시 어드벤처(11:30~12:00)", where: "usj", note: "익스프레스 지정 시간. 키노피오 카페는 입장 후 가게 앞 QR로 당일 신청" },
         { t: "13:00", what: "미니언 하챠메챠 미션 (13:00~13:30)", where: "usj", note: "이후 미니언 라이드, 죠스(16:30 전) 또는 코난 4-D" },
         { t: "17:00", what: "파크 종료 → 시티워크 저녁", where: "ucity", food: "usj", note: "타코야키 뮤지엄(시티워크 4F)" },
@@ -72,13 +72,13 @@ window.TRIP = {
         { t: "08:00", what: "조식 · 짐 정리", where: "hotel" },
         { t: "09:30", what: "체크아웃 · 프런트에 짐 맡기기", where: "hotel", note: "짐은 오늘 꼭 찾기" },
         { t: "09:45", what: "난바 → 덴노지", where: "zoo", leg: "namba_tennoji" },
-        { t: "10:00", what: "덴노지 동물원 (1/1 임시 개원 예정)", where: "zoo", book: ["todo","미예매 · 웹티켓 권장"], note: "전날 공식 사이트에서 개원 확인" },
+        { t: "10:00", what: "덴노지 동물원 (1/1 임시 개원 예정)", where: "zoo", book: ["todo","미예매 · 웹티켓 권장","zoo"], note: "전날 공식 사이트에서 개원 확인" },
         { t: "12:30", what: "점심 (신세카이/아베노)", where: "zoo", food: "tennoji", note: "1/1 휴무 가게 많음 → 체인점 대비" },
-        { t: "13:30", what: "하루카스 300 전망대 (1/1 낮 영업 확인)", where: "harukas", book: ["todo","미예매 · 전날까지 웹 10% 할인"] },
+        { t: "13:30", what: "하루카스 300 전망대 (1/1 낮 영업 확인)", where: "harukas", book: ["todo","미예매 · 전날까지 웹 10% 할인","harukas"] },
         { t: "15:00", what: "덴노지 → 난바, 호텔에서 짐 찾기", where: "hotel", leg: "tennoji_namba" },
         { t: "16:00", what: "난바 → 간사이공항", where: "kix", leg: "namba_kix", note: "1/1은 백화점 휴무, 쇼핑은 공항에서" },
         { t: "17:00", what: "공항 도착 · 면세 환급 키오스크 → 체크인", where: "kix", note: "체크인 마감 18:30. 면세품은 부치지 말고 휴대", food: "kix" },
-        { t: "19:20", what: "TW314 출발 → 20:55 대구 도착", where: "kix", book: ["done","항공 예약 완료"], note: "좌석은 '예약' 탭" }
+        { t: "19:20", what: "TW314 출발 → 20:55 대구 도착", where: "kix", book: ["done","항공 예약 완료","flight"], note: "좌석은 '예약' 탭" }
       ] }
   ],
 
@@ -209,3 +209,39 @@ window.TRIP = {
     { ko: "길을 잃었어요", ja: "道に迷いました", ro: "미치니 마요이마시타" }
   ]
 };
+
+// 예약 건별 상세 (공개 정보. 예약번호 등은 secret.js에 암호화)
+window.TRIP.bookings = [
+  { id: "flight", icon: "✈️", title: "항공 · 트리니티항공", status: "done", statusText: "발권 완료", place: ["tae", "kix"], secret: true,
+    when: [["가는 편", "12/29(화) TW315 대구 10:25 → 간사이 T1 11:55"], ["오는 편", "1/1(금) TW314 간사이 T1 19:20 → 대구 20:55"]],
+    info: [["운임", "스마트운임 · 성인 2, 소아 1"], ["수하물", "위탁 1인 15kg(가족 합산 45kg) · 기내 합쳐 10kg, 40×20×55cm"], ["체크인", "온라인: 출발 24시간~1시간 전 · 카운터 마감 출발 50분 전"], ["주의", "우진이(만 12세 미만)는 온라인 체크인 후에도 카운터에서 교환증 처리"]],
+    links: [["트리니티 예약조회", "https://www.trinityairways.com/app/reservation/reservationList"], ["온라인 체크인", "https://www.trinityairways.com/"]] },
+  { id: "hotel", icon: "🏨", title: "숙소 · 그리즈 프리미엄 호텔 오사카 난바", status: "done", statusText: "예약 확정", place: ["hotel"], secret: true,
+    when: [["체크인", "12/29(화) 15:00~ (도착 예정 18:30 전달함)"], ["체크아웃", "1/1(금) 11:00"], ["기간", "3박"]],
+    info: [["객실", "스탠다드 트리플룸 금연(할리우드) · 싱글 2 + 소파베드 1"], ["식사", "조식 포함"], ["인원", "성인 2 · 아동 1(6세, 침대·식사 없음)"], ["결제", "숙소에서 결제 · 카드는 보증용"], ["무료 취소", "12/23(수) 23:59 일본 시간까지"], ["현장 추가", "오사카 숙박세 별도(1인 1박 약 200엔)"], ["짐 보관", "체크인 전·체크아웃 당일까지 가능"]],
+    links: [["라쿠텐 트래블 (MY 예약)", "https://travel.rakuten.com/kor/ko-kr/"], ["호텔 공식", "https://gridshotel.com/osaka-namba/"]] },
+  { id: "usj", icon: "🌎", title: "USJ · 유니버설 스튜디오 재팬", status: "done", statusText: "구매 완료", place: ["usj"], secret: true,
+    when: [["날짜", "12/31(목) · 일반 입장 17:00까지"], ["닌텐도 월드 입장", "11:30 (재입장 불가)"], ["요시 어드벤처", "11:30~12:00"], ["미니언 미션", "13:00~13:30"], ["자유 이용", "미니언 라이드 · 죠스(16:30 전) 또는 코난 4-D"]],
+    info: [["입장권", "1데이 스튜디오 패스 어른 2 · 어린이 1"], ["익스프레스", "익스프레스 패스 4 ~미니언 & 시어터~ × 3"], ["입장 방법", "각자 QR(아래) 게이트에 제시 · USJ 앱에 등록 권장"], ["주의", "비회원 구매라 메일 재발송 불가 · 취소 불가"]],
+    links: [["USJ 공식", "https://www.usj.co.jp/web/ko/kr"], ["USJ 앱 안내", "https://www.usj.co.jp/web/ja/jp/app"]] },
+  { id: "kirby", icon: "⭐", title: "커비 카페 오사카", status: "wait", statusText: "취소표 대기", place: ["kirby"],
+    when: [["희망", "12/30 하루 또는 12/29 13:30 이후"]],
+    info: [["상태", "매시간 자동 확인 중(12/29 12시까지). 자리가 나면 자동 예약 후 알림"], ["1월분", "12/10 18:00(일본 시간) 오픈"], ["영업", "12/29·30 10:00~20:00 · 1/1 휴무"], ["대안", "옆 '커비 카페 더 스토어'(굿즈)는 예약 없이 가능"], ["도쿄점", "12/28·12/30 예약 모두 취소 완료"]],
+    links: [["커비 카페 오사카", "https://kirbycafe.jp/cafe/osaka"], ["예약 사이트", "https://kirbycafe-reserve.com/"]] },
+  { id: "kaiyukan", icon: "🐋", title: "가이유칸 (오사카 수족관)", status: "todo", statusText: "미예매", place: ["kaiyukan"],
+    when: [["예정", "12/29(화) 15:00 전후"], ["영업", "08:30~20:30 (최종 입장 19:30)"]],
+    info: [["요금", "어른 3,500엔 × 2 + 6세 유아 900엔 = 7,900엔"], ["구매", "현장 창구 가능(입장 시간 밀릴 수 있음) · e티켓은 Webket 회원가입 필요"], ["취소", "e티켓은 당일까지 취소·시간 변경 2회 가능"]],
+    links: [["가이유칸 요금", "https://www.kaiyukan.com/info/ticket/kaiyukan/"], ["e티켓(Webket)", "https://webket.jp/pc/ticket/index?fc=00290&ac=0000"]] },
+  { id: "soraniwa", icon: "♨️", title: "소라니와 온천", status: "none", statusText: "예약 불필요", place: ["soraniwa"],
+    when: [["예정", "12/30(수) 12:30~17:30"], ["영업", "11:00~23:00 (최종 입장 22:00)"]],
+    info: [["요금", "어른 3,630엔 × 2 + 어린이 1,320엔 + 입욕세 300엔 ≈ 8,880엔 (현장)"], ["포함", "유카타·수건"]],
+    links: [["소라니와 요금", "https://solaniwa.com/price"]] },
+  { id: "zoo", icon: "🦁", title: "덴노지 동물원", status: "todo", statusText: "미예매", place: ["zoo"],
+    when: [["예정", "1/1(금) 10:00~"], ["영업", "1/1 임시 개원 예정 9:30~17:00 (입장 16:00까지)"]],
+    info: [["요금", "어른 800엔 × 2, 미취학 무료 = 1,600엔"], ["확인", "12/31 저녁 공식 사이트에서 1/1 개원 확인 · 휴일은 웹티켓 권장"]],
+    links: [["덴노지 동물원", "https://www.tennojizoo.jp/"]] },
+  { id: "harukas", icon: "🏙️", title: "아베노 하루카스 300 전망대", status: "todo", statusText: "미예매", place: ["harukas"],
+    when: [["예정", "1/1(금) 13:30"], ["영업", "1/1 낮 일반 영업 미확인 (06:00~08:30 해돋이 특별영업)"]],
+    info: [["요금", "어른 2,200엔(전날까지 웹 1,980엔) × 2, 미취학 무료"], ["티켓", "16층 카운터 · 웹 구매 시 QR 입장"]],
+    links: [["하루카스 300 티켓", "https://www.abenoharukas-300.jp/observatory/ticket"]] }
+];

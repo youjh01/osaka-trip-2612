@@ -78,8 +78,8 @@ input.pin{font-size:24px;letter-spacing:8px;text-align:center;width:180px;paddin
   <button data-v="docs"><span>🎫</span>예약</button>
   <button data-v="prep"><span>✅</span>준비</button>
 </nav>
-<script src="data.js?v=4"></script>
-<script src="secret.js?v=4"></script>
+<script src="data.js?v=5"></script>
+<script src="secret.js?v=5"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
 const T = window.TRIP, P = T.places;
@@ -155,7 +155,7 @@ function renderPlan(){
   const d = T.days[planDay];
   $('#v-plan').innerHTML = `<div class="tabs">${T.days.map((x,i)=>`<button class="${i===planDay?'on':''}" onclick="planDay=${i};renderPlan()">${x.label.split(' · ')[1]}</button>`).join('')}</div>
   <div class="card"><h2 style="color:${d.color}">${esc(d.label)} · ${esc(d.title)}</h2><div class="small muted" style="margin:-4px 0 10px"><span class="bk done">✅ 예약 완료</span><span class="bk todo">⚠️ 미예매</span><span class="bk wait">⏳ 대기</span><span class="bk none">➖ 예약 불필요</span></div><div class="tl">${d.items.map(it=>{ const pl=P[it.where]||{}; return `<div class="it"><div class="dot" style="background:${d.color}"></div>
-    <div class="t">${esc(it.t)}</div><div class="w">${pl.icon||''} ${esc(it.what)}${it.book?`<span class="bk ${it.book[0]}">${({done:'✅ ',todo:'⚠️ ',wait:'⏳ ',none:'➖ '})[it.book[0]]||''}${esc(it.book[1])}</span>`:''}</div>${it.note?`<div class="note">${esc(it.note)}</div>`:''}
+    <div class="t">${esc(it.t)}</div><div class="w">${pl.icon||''} ${esc(it.what)}${it.book?`<span class="bk ${it.book[0]}" style="cursor:pointer" onclick="openBooking('${it.book[2]||''}')">${({done:'✅ ',todo:'⚠️ ',wait:'⏳ ',none:'➖ '})[it.book[0]]||''}${esc(it.book[1])}</span>`:''}</div>${it.note?`<div class="note">${esc(it.note)}</div>`:''}
     <div class="row">${pl.lat?`<button class="btn" onclick="focusPlace('${it.where}')">🗺️ 지도</button><a class="btn" href="${gDir(pl.lat,pl.lng)}" target="_blank">🚇 길찾기</a>`:''}${it.food?`<button class="btn" onclick="openFood('${it.food}')">🍜 주변 맛집</button>`:''}${pl.tips?`<button class="btn" onclick="placeInfo('${it.where}')">ℹ️ 정보</button>`:''}</div>
     ${it.leg?legHtml(it.leg):''}</div>`; }).join('')}</div></div>`;
 }
@@ -229,7 +229,37 @@ async function tryUnlock(){
   const pin=$('#pinIn').value.trim();
   try{ unlocked=await decrypt(pin); sessionStorage.setItem('pin',pin); renderDocs(); }catch(e){ $('#pinMsg').textContent='PIN이 맞지 않아요'; }
 }
+function openBooking(id){ show('docs'); if(!id) return; setTimeout(()=>{ const e=document.getElementById('bk-'+id); if(e){ e.scrollIntoView({behavior:'smooth',block:'start'}); e.style.outline='3px solid var(--accent)'; setTimeout(()=>e.style.outline='',1800);} },150); }
+const STL={done:['ok','✅'],todo:['','⚠️'],wait:['wait','⏳'],none:['gray','➖']};
+function secretRows(id){
+  if(!unlocked) return null;
+  const B=unlocked.bookings||[]; const pick=(i,keys)=>{ const rows=(B[i]&&B[i].rows)||[]; let seat=0; return rows.filter(r=>keys.includes(r[0])).map(r=>r[0]==='좌석'?[(seat++===0?'좌석(가는 편)':'좌석(오는 편)'),r[1]]:r); };
+  return ({flight:pick(0,['예약번호','탑승객','좌석','결제']), hotel:[...pick(1,['예약 ID','요금']),['예약자','YU JEONGHWA (yoojh01@gmail.com)']], usj:[...pick(2,['문의번호','결제']),['이용자','YU JEONGHWA · CHO EUNSUN · YU WOOJIN']]})[id]||null;
+}
+function bookingCard(b){
+  const st=STL[b.status]||['',''];
+  const sec=b.secret?secretRows(b.id):null;
+  const places=(b.place||[]).map(k=>P[k]).filter(Boolean);
+  return `<div class="card" id="bk-${b.id}" style="scroll-margin-top:70px"><h2>${esc(b.icon)} ${esc(b.title)} <span class="badge ${st[0]}">${st[1]} ${esc(b.statusText)}</span></h2>
+   ${b.secret?`<div class="kv" style="margin-bottom:8px">${sec?sec.map(r=>`<b>${esc(r[0])}</b><span style="font-weight:700">${esc(r[1])}</span>`).join(''):`<b>예약번호</b><span class="muted">🔒 위에서 PIN 입력 시 표시</span>`}</div>`:''}
+   <div class="small muted" style="margin:4px 0 2px">🗓️ 일정</div><div class="kv">${b.when.map(r=>`<b>${esc(r[0])}</b><span>${esc(r[1])}</span>`).join('')}</div>
+   <div class="small muted" style="margin:10px 0 2px">📍 장소</div>${places.map(p=>`<div style="margin-bottom:6px"><b>${esc(p.name)}</b>${p.ja?`<div class="small">${esc(p.ja)}</div>`:''}${p.addr?`<div class="small muted">${esc(p.addr)}</div>`:''}${p.tel?`<div class="small">☎ <a href="tel:${p.tel}">${esc(p.tel)}</a></div>`:''}<div class="row"><button class="btn" onclick="focusPlace('${Object.keys(P).find(k=>P[k]===p)}')">🗺️ 지도</button><a class="btn" href="${gDir(p.lat,p.lng)}" target="_blank">🚇 길찾기</a></div></div>`).join('')}
+   <div class="small muted" style="margin:10px 0 2px">ℹ️ 상세</div><div class="kv">${b.info.map(r=>`<b>${esc(r[0])}</b><span>${esc(r[1])}</span>`).join('')}</div>
+   <div style="margin-top:6px">${(b.links||[]).map(l=>`<a class="btn" href="${l[1]}" target="_blank">🔗 ${esc(l[0])}</a>`).join('')}</div>
+   ${b.id==='usj'&&unlocked?`<div class="small muted" style="margin:10px 0 4px">🎟️ 입장 QR (게이트·익스프레스 입구에서 각자 제시, 화면 밝기 최대)</div><div class="qr">${unlocked.qr.map(q=>`<figure><img src="data:image/png;base64,${q.img}" alt="${esc(q.name)}"><figcaption>${esc(q.name)}<br>${esc(q.code)}</figcaption></figure>`).join('')}</div>`:''}
+   ${b.id==='usj'&&!unlocked?`<div class="small muted" style="margin-top:8px">🔒 입장 QR은 PIN 입력 시 표시</div>`:''}</div>`;
+}
 function renderDocs(){
+  const BK=T.bookings||[];
+  const summary=`<div class="card"><h2>📋 예약 현황</h2>${BK.map(b=>{const st=STL[b.status]||['',''];return `<div class="row" style="justify-content:space-between;border-top:1px solid var(--line);padding:6px 0;cursor:pointer" onclick="openBooking('${b.id}')"><span>${esc(b.icon)} ${esc(b.title.split(' · ')[0])}</span><span class="badge ${st[0]}">${st[1]} ${esc(b.statusText)}</span></div>`}).join('')}</div>`;
+  const lock = unlocked ? `<div class="card"><div class="row" style="justify-content:space-between"><span>🔓 예약번호·QR 표시 중</span><button class="btn" onclick="unlocked=null;sessionStorage.removeItem('pin');renderDocs()">🔒 다시 잠그기</button></div></div>`
+    : `<div class="card"><h2>🔒 예약번호 · 입장 QR</h2><div class="muted small">PIN을 입력하면 각 예약 카드에 예약번호·좌석·QR이 함께 보여요. (이 화면을 닫으면 다시 잠겨요)</div>
+      <div class="row" style="margin-top:10px"><input id="pinIn" class="pin" type="password" inputmode="numeric" maxlength="12" placeholder="PIN"><button class="btn pri" onclick="tryUnlock()">열기</button></div><div id="pinMsg" class="muted small" style="color:var(--warn)"></div></div>`;
+  const drive = `<div class="card"><h2>📁 예약 확인서 원본</h2><div class="muted">구글 드라이브 '우진이와 도쿄 커비여행/예약확인서' 폴더(본인 계정 로그인 필요)</div><a class="btn" href="${T.driveFolder}" target="_blank">드라이브 폴더 열기</a></div>`;
+  $('#v-docs').innerHTML = summary + lock + BK.map(bookingCard).join('') + drive;
+  const pi=$('#pinIn'); if(pi) pi.onkeydown=e=>{ if(e.key==='Enter') tryUnlock(); };
+}
+function renderDocsOld(){
   const pub = `<div class="card"><h2>📁 예약 확인서 원본</h2><div class="muted">구글 드라이브 '우진이와 도쿄 커비여행/예약확인서' 폴더(본인 계정 로그인 필요)</div><a class="btn" href="${T.driveFolder}" target="_blank">드라이브 폴더 열기</a></div>`;
   if(!unlocked){
     $('#v-docs').innerHTML = `<div class="card"><h2>🔒 예약번호 · 입장 QR</h2><div class="muted">PIN을 입력하면 예약번호와 USJ 입장 QR이 보여요. (기기에 저장되지 않고 이 화면을 닫으면 다시 잠겨요)</div>
