@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e4572e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="오사카여행">
+<meta name="robots" content="noindex,nofollow">
+<title>우진이와 오사카 가족여행</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<style>
+:root{--bg:#f6f4f1;--card:#fff;--ink:#1f2328;--sub:#6b7280;--line:#e6e2dc;--accent:#e4572e;--blue:#2e86ab;--ok:#2a9d8f;--warn:#c2410c;--nav:64px}
+@media (prefers-color-scheme:dark){:root{--bg:#141416;--card:#1f1f23;--ink:#ececf0;--sub:#a1a1aa;--line:#2f2f35}}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5;-webkit-tap-highlight-color:transparent}
+header{position:sticky;top:0;z-index:20;background:var(--accent);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
+header h1{margin:0;font-size:17px}header .sub{font-size:12px;opacity:.9}
+main{padding:12px 12px calc(var(--nav) + 20px + env(safe-area-inset-bottom));max-width:760px;margin:0 auto}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;height:var(--nav);border:0;background:none;color:var(--sub);font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+nav button span{font-size:20px}nav button.on{color:var(--accent);font-weight:700}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 12px}
+.card h2{font-size:16px;margin:0 0 8px}.card h3{font-size:15px;margin:0 0 6px}
+.muted{color:var(--sub);font-size:13px}.small{font-size:12px}
+.btn{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 12px;font-size:13px;text-decoration:none;margin:4px 4px 0 0;cursor:pointer}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}.btn.blue{background:var(--blue);border-color:var(--blue);color:#fff}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:0 0 10px;padding-bottom:2px}
+.tabs button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 12px;font-size:13px}
+.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tl{position:relative;margin-left:8px}.tl .it{position:relative;padding:0 0 14px 22px;border-left:2px solid var(--line)}
+.tl .it:last-child{border-left-color:transparent}
+.tl .dot{position:absolute;left:-7px;top:3px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.tl .t{font-weight:700;font-size:13px;color:var(--sub)}.tl .w{font-weight:600}
+.note{font-size:13px;color:var(--sub);margin-top:2px}
+.badge{display:inline-block;font-size:11px;padding:1px 7px;border-radius:6px;background:#fde7df;color:#9a3412;margin-left:4px}
+.badge.ok{background:#dcf3ef;color:#0f766e}.badge.gray{background:#eee;color:#555}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:14px}.kv b{color:var(--sub);font-weight:500}
+#map{height:calc(100vh - 210px);min-height:360px;border-radius:14px;border:1px solid var(--line)}
+.mapbar{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.hero{background:linear-gradient(135deg,#e4572e,#f3a712);color:#fff;border:0}
+.hero .big{font-size:28px;font-weight:800}.hero .muted{color:#fff;opacity:.9}
+.addr{font-size:22px;font-weight:700;line-height:1.4;word-break:keep-all}
+.food{border-top:1px solid var(--line);padding:10px 0}.food:first-of-type{border-top:0}
+.qr{display:flex;flex-wrap:wrap;gap:12px}.qr figure{margin:0;text-align:center;background:#fff;border-radius:10px;padding:8px;border:1px solid var(--line)}
+.qr img{width:150px;height:150px;image-rendering:pixelated}.qr figcaption{font-size:12px;color:#333}
+.chk label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--line);font-size:14px}.chk label:first-of-type{border-top:0}
+.chk input{width:20px;height:20px;flex:0 0 auto;margin-top:1px}.chk .done{text-decoration:line-through;color:var(--sub)}
+input.pin{font-size:24px;letter-spacing:8px;text-align:center;width:180px;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.leaflet-popup-content{font-size:13px}.leaflet-popup-content b{font-size:14px}
+.me{width:16px;height:16px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 2px #1a73e8}
+.ph{border-top:1px solid var(--line);padding:8px 0}.ph .ja{font-size:18px;font-weight:700}
+</style>
+</head>
+<body>
+<header><h1 id="hTitle">우진이와 오사카 가족여행</h1><div class="sub" id="hSub">2026.12.29(화) ~ 2027.1.1(금) · 아빠·엄마·우진</div></header>
+<main>
+  <section class="view on" id="v-home"></section>
+  <section class="view" id="v-plan"></section>
+  <section class="view" id="v-map"><div class="mapbar" id="mapbar"></div><div id="map"></div><div class="muted small" id="mapmsg" style="margin-top:6px"></div></section>
+  <section class="view" id="v-food"></section>
+  <section class="view" id="v-docs"></section>
+  <section class="view" id="v-prep"></section>
+</main>
+<nav id="nav">
+  <button data-v="home" class="on"><span>🏠</span>오늘</button>
+  <button data-v="plan"><span>🗓️</span>일정</button>
+  <button data-v="map"><span>🗺️</span>지도</button>
+  <button data-v="food"><span>🍜</span>맛집</button>
+  <button data-v="docs"><span>🎫</span>예약</button>
+  <button data-v="prep"><span>✅</span>준비</button>
+</nav>
+<script src="data.js"></script>
+<script src="secret.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+const T = window.TRIP, P = T.places;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const gDir = (lat, lng, origin) => `https://www.google.com/maps/dir/?api=1${origin ? `&origin=${origin.lat},${origin.lng}` : ''}&destination=${lat},${lng}&travelmode=transit`;
+const gWalk = (lat, lng) => `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}&travelmode=walking`;
+const gPlace = (q, lat, lng) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}${lat ? '' : ''}`;
+const gNear = (lat, lng, what='レストラン') => `https://www.google.com/maps/search/${encodeURIComponent(what)}/@${lat},${lng},17z`;
+const todayStr = () => { const d = new Date(); const j = new Date(d.getTime() + (d.getTimezoneOffset() + 540) * 60000); return j.toISOString().slice(0,10); };
+let myPos = null;
+
+// ---------- nav ----------
+function show(v){ document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on', e.id==='v-'+v)); document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on', b.dataset.v===v)); if(v==='map') initMap(); window.scrollTo(0,0); location.hash = v; }
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+
+// ---------- home ----------
+function dayIndexToday(){ const t = todayStr(); return T.days.findIndex(d=>d.date===t); }
+function renderHome(){
+  const t = todayStr(), idx = dayIndexToday();
+  const start = new Date(T.start+'T00:00:00+09:00'), now = new Date();
+  const dd = Math.ceil((start - now)/86400000);
+  let hero;
+  if (idx >= 0) {
+    const d = T.days[idx];
+    const nowHM = new Date(now.getTime() + (now.getTimezoneOffset()+540)*60000).toTimeString().slice(0,5);
+    const next = d.items.find(i => /^\d\d:\d\d$/.test(i.t) && i.t >= nowHM) || d.items[d.items.length-1];
+    const pl = P[next.where] || {};
+    hero = `<div class="card hero"><div class="muted">${esc(d.label)} · ${esc(d.title)}</div><div class="big">다음: ${esc(next.t)} ${esc(next.what)}</div>
+      <div class="row" style="margin-top:8px">${pl.lat?`<a class="btn" href="${gDir(pl.lat,pl.lng)}" target="_blank">🚇 여기까지 길찾기</a>`:''}<button class="btn" onclick="openDay(${idx})">오늘 일정 보기</button></div></div>`;
+  } else if (dd > 0) {
+    hero = `<div class="card hero"><div class="muted">출발까지</div><div class="big">D-${dd}</div><div class="muted">12/29(화) 10:25 대구 출발 TW315 · 대구공항 08:25까지</div></div>`;
+  } else {
+    hero = `<div class="card hero"><div class="big">즐거운 여행이었어요! 🎉</div></div>`;
+  }
+  const h = P.hotel;
+  $('#v-home').innerHTML = hero + `
+  <div class="card"><h2>🏨 숙소 (택시 기사에게 보여주기)</h2>
+    <div class="addr">${esc(h.ja)}<br>${esc(h.addr)}</div>
+    <div class="muted" style="margin-top:6px">${esc(h.name)} · ☎ <a href="tel:${h.tel}">${h.tel}</a></div>
+    <div class="row"><a class="btn pri" href="${gDir(h.lat,h.lng)}" target="_blank">🚇 호텔로 길찾기</a><a class="btn" href="${gWalk(h.lat,h.lng)}" target="_blank">🚶 도보</a></div>
+    <ul class="small muted">${h.tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+  <div class="card"><h2>✈️ 항공</h2><div class="kv">
+    <b>가는 편</b><span>12/29(화) TW315 대구 10:25 → 간사이 11:55</span>
+    <b>오는 편</b><span>1/1(금) TW314 간사이 19:20 → 대구 20:55</span>
+    <b>수하물</b><span>위탁 1인 15kg(가족 합산), 기내 합쳐 10kg</span></div>
+    <div class="muted small" style="margin-top:6px">예약번호·좌석은 '예약' 탭(PIN)</div></div>
+  <div class="card"><h2>🍜 지금 내 주변</h2><div class="muted">현재 위치 기준으로 구글맵에서 찾기</div>
+    <div class="row"><button class="btn pri" onclick="nearMe('レストラン')">🍽️ 식당</button><button class="btn" onclick="nearMe('ラーメン')">🍜 라멘</button><button class="btn" onclick="nearMe('たこ焼き')">🐙 타코야키</button><button class="btn" onclick="nearMe('コンビニ')">🏪 편의점</button><button class="btn" onclick="nearMe('トイレ')">🚻 화장실</button><button class="btn" onclick="nearMe('駅')">🚉 역</button><button class="btn" onclick="nearMe('薬局')">💊 약국</button></div></div>
+  <div class="card"><h2>🆘 긴급 연락처</h2>${T.emergency.map(e=>`<div class="row" style="justify-content:space-between;border-top:1px solid var(--line);padding:6px 0"><span>${esc(e.n)}</span><a class="btn" href="tel:${e.v.replace(/[^+\d]/g,'')}">📞 ${esc(e.v)}</a></div>`).join('')}
+    <div class="muted small">총영사관: 大阪市中央区西心斎橋2-3-4 (난바역 25번 출구 도보 10분)</div></div>
+  <div class="card"><h2>🗣️ 바로 쓰는 일본어</h2>${T.phrases.map(p=>`<div class="ph"><div class="muted small">${esc(p.ko)}</div><div class="ja">${esc(p.ja)}</div><div class="muted small">${esc(p.ro)}</div></div>`).join('')}</div>`;
+}
+function withPos(cb){
+  if (myPos) return cb(myPos);
+  if (!navigator.geolocation) return alert('위치 기능을 쓸 수 없어요');
+  navigator.geolocation.getCurrentPosition(p=>{ myPos={lat:p.coords.latitude,lng:p.coords.longitude}; cb(myPos); }, ()=>{ alert('위치 권한을 허용해 주세요. 지금은 호텔 기준으로 찾아요.'); cb(P.hotel); }, {enableHighAccuracy:true, timeout:8000, maximumAge:60000});
+}
+function nearMe(what){ withPos(p=>window.open(gNear(p.lat,p.lng,what),'_blank')); }
+
+// ---------- plan ----------
+let planDay = Math.max(0, dayIndexToday());
+function openDay(i){ planDay=i; show('plan'); renderPlan(); }
+function legHtml(k){
+  const L = T.legs[k]; if(!L) return '';
+  const f = P[L.from], to = P[L.to];
+  return `<div class="card" style="margin:8px 0 0;padding:10px;background:transparent"><b>🚇 ${esc(L.title)}</b> <span class="muted small">${esc(L.time||'')}</span>
+    <ol class="small" style="margin:6px 0 0;padding-left:18px">${L.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+    ${L.fare?`<div class="small muted">요금: ${esc(L.fare)} · 우진이(미취학) 무료</div>`:''}${L.tip?`<div class="small muted">💡 ${esc(L.tip)}</div>`:''}
+    <div class="row"><a class="btn blue" href="${gDir(to.lat,to.lng,f)}" target="_blank">구글맵 대중교통 경로</a><a class="btn" href="${gDir(to.lat,to.lng)}" target="_blank">현재 위치에서</a></div></div>`;
+}
+function renderPlan(){
+  const d = T.days[planDay];
+  $('#v-plan').innerHTML = `<div class="tabs">${T.days.map((x,i)=>`<button class="${i===planDay?'on':''}" onclick="planDay=${i};renderPlan()">${x.label.split(' · ')[1]}</button>`).join('')}</div>
+  <div class="card"><h2 style="color:${d.color}">${esc(d.label)} · ${esc(d.title)}</h2><div class="tl">${d.items.map(it=>{ const pl=P[it.where]||{}; return `<div class="it"><div class="dot" style="background:${d.color}"></div>
+    <div class="t">${esc(it.t)}</div><div class="w">${pl.icon||''} ${esc(it.what)}</div>${it.note?`<div class="note">${esc(it.note)}</div>`:''}
+    <div class="row">${pl.lat?`<button class="btn" onclick="focusPlace('${it.where}')">🗺️ 지도</button><a class="btn" href="${gDir(pl.lat,pl.lng)}" target="_blank">🚇 길찾기</a>`:''}${it.food?`<button class="btn" onclick="openFood('${it.food}')">🍜 주변 맛집</button>`:''}${pl.tips?`<button class="btn" onclick="placeInfo('${it.where}')">ℹ️ 정보</button>`:''}</div>
+    ${it.leg?legHtml(it.leg):''}</div>`; }).join('')}</div></div>`;
+}
+function placeInfo(k){
+  const p=P[k]; const box=document.createElement('div');
+  alert(`${p.name}\n${p.ja||''}\n${p.addr||''}\n\n- ${(p.tips||[]).join('\n- ')}`);
+}
+
+// ---------- map ----------
+let map, layers={}, meMarker, meCircle, watchId, following=false;
+function initMap(){
+  if (map) { setTimeout(()=>map.invalidateSize(),50); return; }
+  if (!window.L) { $('#mapmsg').textContent='지도 라이브러리를 불러오지 못했어요(오프라인). 인터넷 연결 후 한 번 열면 다음부터는 저장돼요.'; return; }
+  map = L.map('map',{zoomControl:true}).setView([34.6655,135.4700],12);
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles © Esri'}).addTo(map);
+  T.days.forEach((d,i)=>{
+    const g=L.layerGroup(); const pts=[];
+    d.items.forEach(it=>{ const p=P[it.where]; if(!p||!p.lat||it.where==='tae') return; pts.push([p.lat,p.lng]);
+      L.circleMarker([p.lat,p.lng],{radius:9,color:'#fff',weight:2,fillColor:d.color,fillOpacity:1}).bindPopup(popupHtml(it.where, `${d.label.split(' · ')[1]} ${it.t} ${it.what}`)).addTo(g); });
+    if(pts.length>1) L.polyline(pts,{color:d.color,weight:3,opacity:.6,dashArray:'6 6'}).addTo(g);
+    layers[i]=g;
+  });
+  const fg=L.layerGroup(); Object.entries(T.food).forEach(([k,a])=>a.list.forEach(f=>{ L.marker([f.lat,f.lng],{icon:L.divIcon({html:'<div style="font-size:18px">🍜</div>',className:'',iconSize:[20,20]})}).bindPopup(`<b>${esc(f.n)}</b><br>${esc(f.what)}<br><span class="muted">${esc(f.price)} · ${esc(f.rate)}</span><br>연말: ${esc(f.ny)}<br><a href="${gDir(f.lat,f.lng)}" target="_blank">🚇 길찾기</a> · <a href="${gPlace(f.ja)}" target="_blank">구글맵</a>`).addTo(fg); })); layers.food=fg;
+  $('#mapbar').innerHTML = `<button class="btn pri" onclick="locateMe()">📍 내 위치</button><button class="btn" id="followBtn" onclick="toggleFollow()">🧭 따라가기 OFF</button>`+
+    T.days.map((d,i)=>`<button class="btn" style="border-color:${d.color}" onclick="showLayer(${i})">${d.label.split(' · ')[1]}</button>`).join('')+
+    `<button class="btn" onclick="showLayer('all')">전체</button><button class="btn" onclick="toggleFood()">🍜 맛집 표시</button><button class="btn" onclick="nearMe('レストラン')">주변 식당(구글맵)</button>`;
+  const di=dayIndexToday(); showLayer(di>=0?di:'all');
+}
+function popupHtml(k,title){ const p=P[k]; return `<b>${p.icon||''} ${esc(p.name)}</b><br><span class="muted">${esc(title||'')}</span>${p.ja?`<br>${esc(p.ja)}`:''}<br><a href="${gDir(p.lat,p.lng)}" target="_blank">🚇 대중교통</a> · <a href="${gWalk(p.lat,p.lng)}" target="_blank">🚶 도보</a> · <a href="${gNear(p.lat,p.lng)}" target="_blank">🍽️ 주변식당</a>${p.url?` · <a href="${p.url}" target="_blank">공식</a>`:''}`; }
+function showLayer(i){ Object.entries(layers).forEach(([k,g])=>{ if(k!=='food') map.removeLayer(g); }); let b=[];
+  const add=k=>{ layers[k].addTo(map); layers[k].eachLayer(l=>{ if(l.getLatLng) b.push(l.getLatLng()); }); };
+  if(i==='all') T.days.forEach((_,k)=>add(k)); else add(i);
+  if(b.length) map.fitBounds(L.latLngBounds(b).pad(0.15)); }
+function toggleFood(){ if(map.hasLayer(layers.food)) map.removeLayer(layers.food); else layers.food.addTo(map); }
+function focusPlace(k){ show('map'); setTimeout(()=>{ const p=P[k]; map.setView([p.lat,p.lng],16); L.popup().setLatLng([p.lat,p.lng]).setContent(popupHtml(k)).openOn(map); },200); }
+function startWatch(){
+  if(watchId!=null||!navigator.geolocation) return;
+  watchId=navigator.geolocation.watchPosition(p=>{ myPos={lat:p.coords.latitude,lng:p.coords.longitude}; const ll=[myPos.lat,myPos.lng];
+    if(!meMarker){ meMarker=L.marker(ll,{icon:L.divIcon({html:'<div class="me"></div>',className:'',iconSize:[22,22]})}).addTo(map); meCircle=L.circle(ll,{radius:p.coords.accuracy,color:'#1a73e8',weight:1,fillOpacity:.1}).addTo(map); }
+    else { meMarker.setLatLng(ll); meCircle.setLatLng(ll).setRadius(p.coords.accuracy); }
+    if(following) map.setView(ll); $('#mapmsg').textContent=`내 위치 정확도 약 ${Math.round(p.coords.accuracy)}m`; },
+    e=>{ $('#mapmsg').textContent='위치 권한이 필요해요(브라우저 설정 → 위치 허용).'; }, {enableHighAccuracy:true, maximumAge:5000});
+}
+function locateMe(){ startWatch(); withPos(p=>map.setView([p.lat,p.lng],16)); }
+function toggleFollow(){ following=!following; $('#followBtn').textContent=`🧭 따라가기 ${following?'ON':'OFF'}`; startWatch(); if(following&&myPos) map.setView([myPos.lat,myPos.lng],16); }
+
+// ---------- food ----------
+let foodArea = 'namba';
+function openFood(a){ foodArea=a; show('food'); renderFood(); }
+function renderFood(){
+  const A=T.food[foodArea];
+  $('#v-food').innerHTML = `<div class="tabs">${Object.entries(T.food).map(([k,a])=>`<button class="${k===foodArea?'on':''}" onclick="foodArea='${k}';renderFood()">${esc(a.title.split(' (')[0])}</button>`).join('')}</div>
+  <div class="card"><h2>${esc(A.title)}</h2><div class="muted small">타베로그 평점·정보는 12/7 조사. 연말연시(12/31·1/1) 영업은 대부분 미확인이라 전날 구글맵에서 확인하세요.</div>
+  ${A.list.map(f=>`<div class="food"><h3>${esc(f.n)} ${/휴무/.test(f.ny)?`<span class="badge">${esc(f.ny)}</span>`:''}</h3>
+    <div class="small muted">${esc(f.ja)}</div><div>${esc(f.what)}</div>
+    <div class="small muted">💴 ${esc(f.price)} · ⭐ ${esc(f.rate)} · 👶 ${esc(f.kid)}${/휴무/.test(f.ny)?'':` · 연말 ${esc(f.ny)}`}</div>
+    <div class="row"><a class="btn blue" href="${gDir(f.lat,f.lng)}" target="_blank">🚇 길찾기</a><a class="btn" href="${gWalk(f.lat,f.lng)}" target="_blank">🚶 도보</a><a class="btn" href="${gPlace(f.ja)}" target="_blank">구글맵·리뷰</a></div></div>`).join('')}
+  <div class="row" style="margin-top:8px"><button class="btn pri" onclick="nearMe('レストラン')">📍 지금 내 주변 식당 더 찾기</button><button class="btn" onclick="nearMe('ファミリーレストラン')">패밀리레스토랑</button></div></div>`;
+}
+
+// ---------- docs (PIN) ----------
+let unlocked=null;
+async function decrypt(pin){
+  const S=window.SECRET; const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+  const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(S.salt),iterations:S.iter,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
+  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(S.iv)},key,b64(S.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+async function tryUnlock(){
+  const pin=$('#pinIn').value.trim();
+  try{ unlocked=await decrypt(pin); sessionStorage.setItem('pin',pin); renderDocs(); }catch(e){ $('#pinMsg').textContent='PIN이 맞지 않아요'; }
+}
+function renderDocs(){
+  const pub = `<div class="card"><h2>📁 예약 확인서 원본</h2><div class="muted">구글 드라이브 '우진이와 도쿄 커비여행/예약확인서' 폴더(본인 계정 로그인 필요)</div><a class="btn" href="${T.driveFolder}" target="_blank">드라이브 폴더 열기</a></div>`;
+  if(!unlocked){
+    $('#v-docs').innerHTML = `<div class="card"><h2>🔒 예약번호 · 입장 QR</h2><div class="muted">PIN을 입력하면 예약번호와 USJ 입장 QR이 보여요. (기기에 저장되지 않고 이 화면을 닫으면 다시 잠겨요)</div>
+      <div class="row" style="margin-top:10px"><input id="pinIn" class="pin" type="password" inputmode="numeric" maxlength="12" placeholder="PIN"><button class="btn pri" onclick="tryUnlock()">열기</button></div><div id="pinMsg" class="muted small" style="color:var(--warn)"></div></div>`+pub;
+    $('#pinIn').onkeydown=e=>{ if(e.key==='Enter') tryUnlock(); };
+    return;
+  }
+  const U=unlocked;
+  $('#v-docs').innerHTML = U.bookings.map(b=>`<div class="card"><h2>${esc(b.icon)} ${esc(b.title)} <span class="badge ok">${esc(b.status)}</span></h2><div class="kv">${b.rows.map(r=>`<b>${esc(r[0])}</b><span>${esc(r[1])}</span>`).join('')}</div>${b.note?`<div class="muted small" style="margin-top:6px">${esc(b.note)}</div>`:''}${(b.links||[]).map(l=>`<a class="btn" href="${l[1]}" target="_blank">${esc(l[0])}</a>`).join('')}</div>`).join('')+
+  `<div class="card"><h2>🎟️ USJ 12/31 입장 QR</h2><div class="muted small">입장 게이트·익스프레스 입구에서 각자 QR 제시. 화면 밝기 최대로.</div><div class="qr">${U.qr.map(q=>`<figure><img src="data:image/png;base64,${q.img}" alt="${esc(q.name)}"><figcaption>${esc(q.name)}<br>${esc(q.code)}</figcaption></figure>`).join('')}</div></div>`+
+  pub + `<button class="btn" onclick="unlocked=null;sessionStorage.removeItem('pin');renderDocs()">🔒 다시 잠그기</button>`;
+}
+
+// ---------- prep ----------
+function renderPrep(){
+  const st=JSON.parse(localStorage.getItem('chk')||'{}');
+  $('#v-prep').innerHTML = T.checklist.map((g,gi)=>`<div class="card chk"><h2>${esc(g.g)}</h2>${g.items.map((x,i)=>{ const id=gi+'-'+i; return `<label><input type="checkbox" data-id="${id}" ${st[id]?'checked':''}><span class="${st[id]?'done':''}">${esc(x)}</span></label>`; }).join('')}</div>`).join('')+
+  `<div class="card"><h2>🚃 교통 요령</h2><ul class="small">
+    <li>우진이(6세, 미취학)는 어른 1명당 2명까지 지하철·JR 무료 → 어린이 ICOCA 만들지 않기</li>
+    <li>ICOCA: 간사이공항역(JR·난카이) 현금 2,000엔(보증금 500엔)</li>
+    <li>난카이 터치결제(비자·마스터) 가능하지만 아이도 어른 요금 → 아이는 같이 통과</li>
+    <li>12/31 밤: Osaka Metro·난카이·한신 철야운행 없음 (JR 순환선만 0~3시 연장)</li>
+    <li>라피트는 전석 지정석 · 공항급행은 자유석 970엔</li></ul></div>
+  <div class="card"><h2>🎍 연말연시 주의</h2><ul class="small">
+    <li>1/1 휴무: 다이마루 신사이바시(커비 카페·포켓몬 DX), 백화점 대부분, 구로몬 시장 다수</li>
+    <li>LUCUA(닌텐도): 예년 12/31 18시경 단축, 1/1 휴관 가능</li>
+    <li>덴노지 동물원 12/29~31 휴원, 1/1 임시 개원 예정</li>
+    <li>USJ 12/31 일반 입장 17:00까지</li>
+    <li>개인 식당 12/30~1/3 휴무 많음 → 체인점·호텔 주변 대비</li></ul></div>
+  <div class="muted small">체크 상태는 이 기기에만 저장돼요. 정보 기준일 2026-12-07.</div>`;
+  document.querySelectorAll('.chk input').forEach(c=>c.onchange=()=>{ const s=JSON.parse(localStorage.getItem('chk')||'{}'); s[c.dataset.id]=c.checked; localStorage.setItem('chk',JSON.stringify(s)); c.nextElementSibling.className=c.checked?'done':''; });
+}
+
+// ---------- boot ----------
+renderHome(); renderPlan(); renderFood(); renderPrep();
+(async()=>{ const pin=sessionStorage.getItem('pin'); if(pin){ try{ unlocked=await decrypt(pin);}catch(e){} } renderDocs(); })();
+const h0=location.hash.slice(1); if(['plan','map','food','docs','prep'].includes(h0)) show(h0);
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+setInterval(renderHome, 60000);
+</script>
+</body>
+</html>
