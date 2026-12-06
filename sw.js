@@ -1,5 +1,5 @@
 // 오프라인용 서비스워커: 앱 파일은 미리 저장, 지도 타일은 본 것만 저장
-const V = 'osaka-guide-v1';
+const V = 'osaka-guide-v2';
 const SHELL = ['./', './index.html', './data.js', './secret.js', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png',
   'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => Promise.all(SHELL.map(u => c.add(u).catch(() => {}))))); self.skipWaiting(); });

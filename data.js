@@ -37,7 +37,7 @@ window.TRIP = {
     { date: "2026-12-29", label: "1일차 · 12/29(화)", title: "출국 · 난바 · 가이유칸", color: "#e4572e",
       items: [
         { t: "08:25", what: "대구공항 도착", where: "tae", note: "카운터 09:35 마감. 우진이는 온라인 체크인해도 카운터에서 '교환증' 처리 필요. 현금 인출은 출국심사 전에" },
-        { t: "10:25", what: "TW315 출발 → 11:55 간사이공항 T1", where: "kix", note: "좌석 21A·21B·21C. 기내 보조배터리 사용 금지" },
+        { t: "10:25", what: "TW315 출발 → 11:55 간사이공항 T1", where: "kix", note: "좌석은 '예약' 탭. 기내 보조배터리 사용 금지" },
         { t: "12:20", what: "입국 (Visit Japan Web QR 3장) · 엔화 인출 · ICOCA 구매", where: "kix", note: "ICOCA는 현금만(2,000엔). 어른 2장만, 우진이는 무료(어른 1명당 미취학 2명까지)" },
         { t: "13:00", what: "공항 → 난바", where: "nankai", leg: "kix_namba" },
         { t: "14:00", what: "호텔에 짐 맡기기 · 도톤보리 점심", where: "hotel", note: "추천: 이마이 우동, 와나카 타코야키, 미즈노 오코노미야키", food: "namba" },
@@ -78,7 +78,7 @@ window.TRIP = {
         { t: "15:00", what: "덴노지 → 난바, 호텔에서 짐 찾기", where: "hotel", leg: "tennoji_namba" },
         { t: "16:00", what: "난바 → 간사이공항", where: "kix", leg: "namba_kix", note: "1/1은 백화점 휴무, 쇼핑은 공항에서" },
         { t: "17:00", what: "공항 도착 · 면세 환급 키오스크 → 체크인", where: "kix", note: "체크인 마감 18:30. 면세품은 부치지 말고 휴대", food: "kix" },
-        { t: "19:20", what: "TW314 출발 → 20:55 대구 도착", where: "kix", note: "좌석 21D·21E·21F" }
+        { t: "19:20", what: "TW314 출발 → 20:55 대구 도착", where: "kix", note: "좌석은 '예약' 탭" }
       ] }
   ],
 
