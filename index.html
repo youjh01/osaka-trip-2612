@@ -76,8 +76,8 @@ input.pin{font-size:24px;letter-spacing:8px;text-align:center;width:180px;paddin
   <button data-v="docs"><span>🎫</span>예약</button>
   <button data-v="prep"><span>✅</span>준비</button>
 </nav>
-<script src="data.js"></script>
-<script src="secret.js"></script>
+<script src="data.js?v=3"></script>
+<script src="secret.js?v=3"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
 const T = window.TRIP, P = T.places;
@@ -265,7 +265,7 @@ function renderPrep(){
 renderHome(); renderPlan(); renderFood(); renderPrep();
 (async()=>{ const pin=sessionStorage.getItem('pin'); if(pin){ try{ unlocked=await decrypt(pin);}catch(e){} } renderDocs(); })();
 const h0=location.hash.slice(1); if(['plan','map','food','docs','prep'].includes(h0)) show(h0);
-if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{});
 setInterval(renderHome, 60000);
 </script>
 </body>
