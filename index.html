@@ -78,8 +78,8 @@ input.pin{font-size:24px;letter-spacing:8px;text-align:center;width:180px;paddin
   <button data-v="docs"><span>🎫</span>예약</button>
   <button data-v="prep"><span>✅</span>준비</button>
 </nav>
-<script src="data.js?v=5"></script>
-<script src="secret.js?v=5"></script>
+<script src="data.js?v=6"></script>
+<script src="secret.js?v=6"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
 const T = window.TRIP, P = T.places;
@@ -254,7 +254,7 @@ function renderDocs(){
   const summary=`<div class="card"><h2>📋 예약 현황</h2>${BK.map(b=>{const st=STL[b.status]||['',''];return `<div class="row" style="justify-content:space-between;border-top:1px solid var(--line);padding:6px 0;cursor:pointer" onclick="openBooking('${b.id}')"><span>${esc(b.icon)} ${esc(b.title.split(' · ')[0])}</span><span class="badge ${st[0]}">${st[1]} ${esc(b.statusText)}</span></div>`}).join('')}</div>`;
   const lock = unlocked ? `<div class="card"><div class="row" style="justify-content:space-between"><span>🔓 예약번호·QR 표시 중</span><button class="btn" onclick="unlocked=null;sessionStorage.removeItem('pin');renderDocs()">🔒 다시 잠그기</button></div></div>`
     : `<div class="card"><h2>🔒 예약번호 · 입장 QR</h2><div class="muted small">PIN을 입력하면 각 예약 카드에 예약번호·좌석·QR이 함께 보여요. (이 화면을 닫으면 다시 잠겨요)</div>
-      <div class="row" style="margin-top:10px"><input id="pinIn" class="pin" type="password" inputmode="numeric" maxlength="12" placeholder="PIN"><button class="btn pri" onclick="tryUnlock()">열기</button></div><div id="pinMsg" class="muted small" style="color:var(--warn)"></div></div>`;
+      <div class="row" style="margin-top:10px"><input id="pinIn" class="pin" type="text" autocomplete="off" style="-webkit-text-security:disc" inputmode="numeric" maxlength="12" placeholder="PIN"><button class="btn pri" onclick="tryUnlock()">열기</button></div><div id="pinMsg" class="muted small" style="color:var(--warn)"></div></div>`;
   const drive = `<div class="card"><h2>📁 예약 확인서 원본</h2><div class="muted">구글 드라이브 '우진이와 도쿄 커비여행/예약확인서' 폴더(본인 계정 로그인 필요)</div><a class="btn" href="${T.driveFolder}" target="_blank">드라이브 폴더 열기</a></div>`;
   $('#v-docs').innerHTML = summary + lock + BK.map(bookingCard).join('') + drive;
   const pi=$('#pinIn'); if(pi) pi.onkeydown=e=>{ if(e.key==='Enter') tryUnlock(); };
@@ -263,7 +263,7 @@ function renderDocsOld(){
   const pub = `<div class="card"><h2>📁 예약 확인서 원본</h2><div class="muted">구글 드라이브 '우진이와 도쿄 커비여행/예약확인서' 폴더(본인 계정 로그인 필요)</div><a class="btn" href="${T.driveFolder}" target="_blank">드라이브 폴더 열기</a></div>`;
   if(!unlocked){
     $('#v-docs').innerHTML = `<div class="card"><h2>🔒 예약번호 · 입장 QR</h2><div class="muted">PIN을 입력하면 예약번호와 USJ 입장 QR이 보여요. (기기에 저장되지 않고 이 화면을 닫으면 다시 잠겨요)</div>
-      <div class="row" style="margin-top:10px"><input id="pinIn" class="pin" type="password" inputmode="numeric" maxlength="12" placeholder="PIN"><button class="btn pri" onclick="tryUnlock()">열기</button></div><div id="pinMsg" class="muted small" style="color:var(--warn)"></div></div>`+pub;
+      <div class="row" style="margin-top:10px"><input id="pinIn" class="pin" type="text" autocomplete="off" style="-webkit-text-security:disc" inputmode="numeric" maxlength="12" placeholder="PIN"><button class="btn pri" onclick="tryUnlock()">열기</button></div><div id="pinMsg" class="muted small" style="color:var(--warn)"></div></div>`+pub;
     $('#pinIn').onkeydown=e=>{ if(e.key==='Enter') tryUnlock(); };
     return;
   }
